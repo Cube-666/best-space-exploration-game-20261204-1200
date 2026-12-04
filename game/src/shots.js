@@ -10,7 +10,7 @@ import { logEntry } from './log.js';
 const STEP = 1 / 60;
 const COVER_SECONDS = 6;
 const FLIGHT_SECONDS = 34;
-const DISCOVERY_SECONDS = 150;
+const DISCOVERY_SECONDS = 30;
 
 /** Pick the richest un-surveyed body the ship can still reach and fly to it. */
 function chooseTarget(state) {
