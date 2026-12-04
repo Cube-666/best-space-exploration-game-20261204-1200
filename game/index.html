@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farlight Survey — Explore the Vireo Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Farlight Survey: pilot the survey ship SS Kestrel across the Vireo Reach, scan and survey worlds"></canvas>
+
+  <div id="hud-top" class="hud-panel">
+    <div class="hud-block">
+      <span class="hud-label">FUEL</span>
+      <div class="fuel-bar"><div id="fuel-fill"></div></div>
+      <span id="fuel-text" class="hud-value">FUEL 100%</span>
+    </div>
+    <div class="hud-block"><span class="hud-label">MISSION</span><span id="sol" class="hud-value">SOL 1 / 12</span></div>
+    <div class="hud-block"><span class="hud-label">CREDITS</span><span id="credits" class="hud-value gold">40 cr</span></div>
+    <div class="hud-block"><span class="hud-label">DATA</span><span id="data" class="hud-value">0 data</span></div>
+    <div class="hud-block"><span class="hud-label">SURVEYED</span><span id="surveys" class="hud-value">0 / 8 surveyed</span></div>
+    <div class="hud-block"><span class="hud-label">HULL</span><span id="hull" class="hud-value">HULL 100%</span></div>
+  </div>
+
+  <div id="log-panel" class="hud-panel">
+    <div class="log-title">MISSION LOG — SS KESTREL</div>
+    <div id="log-entries"></div>
+  </div>
+
+  <div id="prompt" class="hud-panel"></div>
+
+  <div id="survey-bar" class="hidden">
+    <div class="survey-label">SURVEYING…</div>
+    <div class="survey-track"><div id="survey-fill"></div></div>
+  </div>
+
+  <div id="banner" class="hidden">
+    <div id="banner-title"></div>
+    <div id="banner-text"></div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-card">
+      <h1>FARLIGHT SURVEY</h1>
+      <p class="subtitle">Chart the Vireo Reach · aboard the survey ship SS Kestrel</p>
+      <p class="brief">Nine star systems. Twenty-five worlds. Fuel burns, the clock runs, and the
+      richest finds lie furthest from home. Scan worlds, fly to them, survey what you find —
+      and bring the credits home before Sol 12 ends.</p>
+      <ul class="controls">
+        <li><b>WASD / arrows</b> — thrust &amp; steer (the ship drifts)</li>
+        <li><b>Click a world</b> — autopilot flies you there</li>
+        <li><b>SPACE</b> — scan for nearby worlds</li>
+        <li><b>E</b> — survey a world in range</li>
+        <li><b>Dock at Port Vireo</b> — refuel (costs credits)</li>
+      </ul>
+      <p class="goal">Goal: <b>1200 credits</b> or <b>8 worlds surveyed</b> before Sol 12 ends.</p>
+      <button id="launch-btn">LAUNCH MISSION</button>
+      <p class="hint">Press any key or click Launch to begin.</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="end-title">SECTOR CHARTED</h1>
+      <p id="end-text" class="brief"></p>
+      <p id="end-stats" class="stats"></p>
+      <button id="restart-btn">FLY AGAIN (R)</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
